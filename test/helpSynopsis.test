@@ -1,0 +1,15 @@
+package require tcltest 2
+namespace import ::tcltest::*
+package require tclinterp
+
+foreach ns {interpolation approximation} {
+    foreach command [info commands ::tclinterp::${ns}::*] {
+        test help-synopsis-[namespace tail $command] {direct procedures retain their public command name} -body {
+            $command -help
+        } -match glob -output "$command *" -result {}
+    }
+}
+test help-synopsis-configure {configure documents queries as well as updates} -body {
+    ::tclinterp::configure -help
+} -match glob -output {::tclinterp::configure *option*} -result {}
+cleanupTests

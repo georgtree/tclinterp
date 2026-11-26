@@ -1,4 +1,4 @@
-package require argparse 0.65
+package require argparse 0.70
 package provide tclinterp 0.3
 
 namespace eval ::tclinterp {
@@ -41,15 +41,20 @@ proc ::tclinterp::configure {args} {
     # Synopsis: ?-input list|vector? ?-output list|vector? ?-ifexists error|replace?
     # Returns: selected option value for a single-option query; otherwise all settings as a dictionary.
     if {([llength $args]==1) && ([lindex $args 0] ne {-help})} {
-        set arguments [argparse -inline -help {Query package defaults. With no arguments returns all settings.} {
+        set arguments [argparse -inline -synopsiscmd ::tclinterp::configure\
+                               -synopsis {?option? | ?-input list|vector? ?-output list|vector?\
+                                                  ?-ifexists error|replace?}\
+                               -help {Query package defaults. With no arguments returns all settings.} {
             {-input -key query -value input -help {Query the default input representation}}
             {-output -key query -value output -help {Query the default output representation}}
             {-ifexists -key query -value ifexists -help {Query the default collision policy}}
         }]
         return [NativeConfigure [dict get $arguments query] {}]
     }
-    set arguments [argparse -inline -help {Query or change package defaults atomically. Defaults are local to this\
-                                                   interpreter.} {
+    set arguments [argparse -inline -synopsiscmd ::tclinterp::configure\
+                           -synopsis {?option? | ?-input list|vector? ?-output list|vector? ?-ifexists error|replace?}\
+                           -help {Query or change package defaults atomically. Defaults are local to this\
+                                          interpreter.} {
         {-input= -enum {list vector} -help {Default input representation: list or vector}}
         {-output= -enum {list vector} -help {Default output representation: list or vector}}
         {-ifexists= -enum {error replace} -help {Default collision policy: error or replace}}

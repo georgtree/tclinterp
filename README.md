@@ -22,7 +22,7 @@ Interpolation commands are in `::tclinterp::interpolation`; approximation comman
 ## Building & requirements
 
 For building, you need Tcl 9 development files, a C compiler and make. At runtime, install
-[argparse](https://github.com/georgtree/argparse) 0.65 or later and [Tcllib](https://www.tcl.tk/software/tcllib/). RBC
+[argparse](https://github.com/georgtree/argparse) 0.70 or later and [Tcllib](https://www.tcl.tk/software/tcllib/). RBC
 is optional; see below for vector support.
 
 ```sh
